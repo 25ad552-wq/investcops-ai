@@ -1,4 +1,35 @@
-fastapi==0.104.1
-uvicorn==0.24.0
-pydantic==2.5.0
-python-dotenv==1.0.0
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+python-multipart==0.0.20
+
+# Database
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+alembic==1.14.0
+
+# Auth
+PyJWT==2.10.1
+bcrypt==4.2.1
+
+# Neo4j
+neo4j==5.27.0
+
+# HTTP client (LLM calls, integration)
+httpx==0.28.1
+
+# Processing
+pymupdf==1.25.1
+Pillow==11.1.0
+pytesseract==0.3.13
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.2
+
+# Tools
+ruff==0.8.6
+mypy==1.14.1

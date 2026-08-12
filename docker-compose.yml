@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: investcops-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - ENVIRONMENT=production
+      - DATABASE_URL=sqlite:////app/data/investcops.db
+      - LOCAL_STORAGE_DIR=/app/data/evidence
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=qwen3:0.6b
+      - CORS_ORIGINS=*
+    volumes:
+      - investcops_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  investcops_data:
